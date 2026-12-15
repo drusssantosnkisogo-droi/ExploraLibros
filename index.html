@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <!--
+    Configuración general de la página:
+    permite usar caracteres españoles y adapta la web a móviles.
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!--
+    Información básica que utiliza el navegador y que también
+    puede aparecer en los resultados de los buscadores.
+  -->
+  <meta
+    name="description"
+    content="Buscador de libros conectado con la API de Open Library"
+  >
+  <title>ExploraLibros</title>
+
+  <!--
+    Conectamos la hoja de estilos externa y el archivo JavaScript.
+    defer hace que JavaScript se ejecute después de cargar el HTML.
+  -->
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <!--
+    Cabecera principal de la aplicación.
+    Presenta el nombre del proyecto y explica brevemente su finalidad.
+  -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="subtitulo">Buscador conectado a Open Library</p>
+      <h1>ExploraLibros</h1>
+      <p>
+        Busca libros y descubre sus autores, portadas y fechas de publicación.
+      </p>
+    </div>
+  </header>
+
+  <!--
+    Contenido principal de la web.
+    Incluye el formulario, los mensajes de estado y los resultados.
+  -->
+  <main class="contenedor">
+    <!--
+      Formulario de búsqueda.
+      Cada vez que el usuario lo envía, JavaScript realiza una nueva
+      petición a la API con el texto introducido.
+    -->
+    <section class="buscador" aria-labelledby="titulo-buscador">
+      <h2 id="titulo-buscador">Encuentra tu próxima lectura</h2>
+
+      <form id="formulario-busqueda">
+        <label for="busqueda">Título, autor o tema</label>
+
+        <div class="fila-busqueda">
+          <input
+            id="busqueda"
+            name="busqueda"
+            type="search"
+            placeholder="Ejemplo: El Quijote"
+            required
+          >
+
+          <button type="submit">Buscar</button>
+        </div>
+      </form>
+    </section>
+
+    <!--
+      Zona de mensajes de la aplicación.
+      Aquí se informa de la carga, los errores o la cantidad de resultados.
+      aria-live ayuda a que estos cambios también sean accesibles.
+    -->
+    <p id="estado" class="estado" role="status" aria-live="polite">
+      Escribe una búsqueda para comenzar.
+    </p>
+
+    <!--
+      Contenedor inicialmente vacío.
+      JavaScript creará las tarjetas y las añadirá dentro de esta sección.
+    -->
+    <section
+      id="resultados"
+      class="resultados"
+      aria-label="Resultados de la búsqueda"
+    ></section>
+  </main>
+
+  <!--
+    Pie de página.
+    Reconoce la procedencia de los datos y enlaza el documento de diseño.
+  -->
+  <footer>
+    <div class="contenedor">
+      <p>
+        Datos proporcionados por
+        <a
+          href="https://openlibrary.org/"
+          target="_blank"
+          rel="noopener"
+        >
+          Open Library
+        </a>.
+      </p>
+
+      <p>
+        <a href="diseno.html">Documento de diseño</a>
+      </p>
+    </div>
+  </footer>
+</body>
+
+</html>

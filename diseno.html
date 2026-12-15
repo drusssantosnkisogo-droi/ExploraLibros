@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <!--
+    Configuración básica del documento y adaptación a dispositivos móviles.
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Documento de diseño del proyecto ExploraLibros"
+  >
+  <title>Documento de diseño - ExploraLibros</title>
+
+  <!--
+    Utilizamos la misma hoja de estilos que en la página principal
+    para mantener una apariencia coherente.
+  -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+  <!--
+    Cabecera del documento con el título y un enlace para volver al buscador.
+  -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="subtitulo">Documento del proyecto</p>
+      <h1>Diseño de ExploraLibros</h1>
+      <p><a href="index.html">Volver al buscador</a></p>
+    </div>
+  </header>
+
+  <!--
+    Contenido principal donde se explican la API, los endpoints,
+    el JSON, el diseño y los problemas encontrados.
+  -->
+  <main class="contenedor documento">
+    <!--
+      Justificación de la API elegida para el proyecto.
+    -->
+    <section>
+      <h2>API elegida</h2>
+      <p>
+        He elegido Open Library porque permite buscar libros sin necesidad
+        de registrarse ni utilizar una clave privada. Su respuesta contiene
+        información útil para crear una interfaz visual, como el título,
+        los autores, el año de publicación y el identificador de la portada.
+      </p>
+    </section>
+
+    <!--
+      Tabla que resume las direcciones utilizadas, sus parámetros
+      y la finalidad que tiene cada una dentro de la aplicación.
+    -->
+    <section>
+      <h2>Endpoints utilizados</h2>
+
+      <div class="tabla-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>URL</th>
+              <th>Parámetros</th>
+              <th>Finalidad</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>https://openlibrary.org/search.json</td>
+              <td>q, limit y fields</td>
+              <td>
+                Buscar hasta 12 libros y recibir solamente los campos
+                utilizados por la aplicación.
+              </td>
+            </tr>
+
+            <tr>
+              <td>https://covers.openlibrary.org/b/id/ID-M.jpg</td>
+              <td>Identificador de portada y tamaño M</td>
+              <td>
+                Obtener la portada correspondiente a cada libro.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!--
+      Ejemplo reducido de la respuesta recibida desde Open Library.
+      Se señalan los campos que utiliza el archivo JavaScript.
+    -->
+    <section>
+      <h2>Fragmento de la respuesta JSON</h2>
+
+      <pre><code>{
+  "docs": [
+    {
+      "key": "/works/OL...",
+      "title": "Don Quijote de la Mancha",
+      "author_name": ["Miguel de Cervantes"],
+      "first_publish_year": 1605,
+      "edition_count": 1234,
+      "cover_i": 123456
+    }
+  ]
+}</code></pre>
+
+      <p>
+        La respuesta de la API contiene un array llamado
+        <code>docs</code>. JavaScript recorre ese array y utiliza el título,
+        los autores, el primer año de publicación, el número de ediciones
+        y el identificador de portada para construir cada tarjeta.
+      </p>
+    </section>
+
+    <!--
+      Explicación de las principales decisiones visuales y responsive.
+    -->
+    <section>
+      <h2>Decisiones de diseño</h2>
+
+      <p>
+        He utilizado una gama de colores cálidos relacionada con los libros
+        y el papel. Los resultados se distribuyen mediante CSS Grid para
+        adaptarse automáticamente al espacio disponible.
+      </p>
+
+      <p>
+        En pantallas pequeñas, el formulario y las tarjetas se colocan en
+        una sola columna. De esta forma se facilita la lectura y se evita
+        el desplazamiento horizontal.
+      </p>
+    </section>
+
+    <!--
+      Explicación de las medidas de accesibilidad incluidas en la web.
+    -->
+    <section>
+      <h2>Accesibilidad</h2>
+
+      <p>
+        El mensaje de estado utiliza <code>aria-live</code> para anunciar
+        los cambios. Las portadas tienen texto alternativo y los controles
+        muestran un foco visible para facilitar la navegación con teclado.
+      </p>
+    </section>
+
+    <!--
+      Problemas previstos durante el desarrollo y soluciones aplicadas.
+    -->
+    <section>
+      <h2>Problemas y soluciones</h2>
+
+      <p>
+        Algunos libros no incluyen portada, autor o año. Para evitar
+        tarjetas incompletas, el programa comprueba esos campos y muestra
+        un texto alternativo cuando la información no está disponible.
+      </p>
+
+      <p>
+        También utilizo <code>encodeURIComponent</code> para convertir los
+        espacios, las tildes y otros caracteres de la búsqueda a un formato
+        válido dentro de la URL.
+      </p>
+
+      <p>
+        La aplicación comprueba <code>respuesta.ok</code> y utiliza un bloque
+        <code>try/catch</code>. Así puede mostrar un mensaje claro cuando la
+        API no responde correctamente y la página nunca queda en blanco.
+      </p>
+    </section>
+
+    <!--
+      Indicación de las fuentes y ayudas utilizadas para desarrollar
+      el proyecto, tal y como exige el enunciado.
+    -->
+    <section>
+      <h2>Recursos y ayudas utilizadas</h2>
+
+      <p>
+        He utilizado la documentación oficial de Open Library para conocer
+        los endpoints y la estructura de la respuesta JSON. También he usado
+        asistencia de una herramienta de inteligencia artificial para
+        plantear y revisar parte del código. Después he revisado, adaptado y
+        comentado el código para comprender su funcionamiento.
+      </p>
+    </section>
+  </main>
+
+  <!--
+    Pie del documento con una referencia al carácter académico del proyecto.
+  -->
+  <footer>
+    <div class="contenedor">
+      <p>Proyecto académico de Diseño de Interfaces Web.</p>
+    </div>
+  </footer>
+</body>
+
+</html>
